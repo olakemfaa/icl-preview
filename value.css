@@ -34,3 +34,4 @@
 #nav .sub a{display:flex;align-items:center;gap:12px}#nav .sub .sym{width:58px;height:58px;margin:0;flex:none}#nav .sub .tx{display:block;min-width:0}#nav .sub b{font-size:18px}}
 @media(max-width:600px){.vn ul{grid-template-columns:repeat(2,1fr)}.vn li:first-child{grid-column:1/-1}.vali{grid-template-columns:1fr}.vali .sym{width:116px}.kr-g{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.vs *,.valg svg,.sym{transition:none!important}}
+.st-f>p a,.pv a[href^="tel"]{white-space:nowrap}
