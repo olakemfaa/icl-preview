@@ -4,7 +4,8 @@ import { ART, MARK } from './art.js'; import { ink, pale, paper, lum, slug } fro
 const tick = () => new Promise(r => setTimeout(r, 0)); const memo = new Map(), load = (k, s) => { if (!memo.has(k)) { if (memo.size > 90) memo.delete(memo.keys().next().value); memo.set(k, new Promise((ok, no) => { const i = new Image(); i.onload = async () => { try { await i.decode(); } catch { } if (!k.startsWith('va-')) { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); await tick(); ok(c); } else ok(await createImageBitmap(i, { resizeWidth: innerWidth < 960 ? 1100 : 1400, resizeHeight: Math.round((innerWidth < 960 ? 1100 : 1400) * i.height / i.width), resizeQuality: 'high' }).catch(() => i)); }; i.onerror = no; i.src = s; })); } return memo.get(k); };
 const svg = (k, vb, w, h, s) => load(k, 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}">${s}</svg>`));
 const A = (b, k) => svg(b.id + k, k === 'hero' ? '0 0 1200 900' : '0 0 600 600', k === 'hero' ? 1200 : 600, k === 'hero' ? 900 : 600, ART[b.id](b.P, k)), M = (b, f, h) => svg(b.id + f + h, '0 0 100 100', 400, 400, MARK[b.id](f, h));
-const kit = (c, b) => {
+export { A, M };
+export const kit = (c, b) => {
   const box = (x, y, w, h, r, f) => { c.fillStyle = f; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
   const pic = (i, x, y, w, h, r = 0) => { const s = Math.max(w / i.width, h / i.height), W = w / s, H = h / s; c.save(); c.beginPath(); c.roundRect(x, y, w, h, r); c.clip(); c.drawImage(i, (i.width - W) / 2, (i.height - H) / 2, W, H, x, y, w, h); c.restore(); };
   const big = z => c.font = `${b.fw} ${z}px "${b.font}"`, sm = (z, w = 500) => c.font = `${w} ${z}px Karla, sans-serif`;
@@ -61,11 +62,6 @@ const P = {
   },
   async leads(c, b, w, h, u, tall, o) {
     const { box, sm, say } = kit(c, b), [k, hi] = ink(b); box(0, 0, w, h, 0, k); const R = o.rows(b).slice(0, tall ? 8 : 8), g = u * 26, rh = (h - g) / R.length; R.forEach((q, i) => { const y = g / 2 + i * rh, x = g + (q.x ? u * 30 : 0), W = w - g * 2 - (q.x ? u * 60 : 0); box(x, y + rh * .07, W, rh * .86, u * 12, q.x ? '#ffffff1c' : '#fff'); const z = Math.min(rh * .36, u * (tall ? 44 : 32)), ty = y + rh / 2 - z * .5; c.globalAlpha = q.x ? .62 : 1; say(q.n, x + rh * .95, ty, W * .5, rh, z, q.x ? '#fff' : k, { font: sm, wt: 700 }); say(q.x ? q.why : q.who, x + W - u * 22, ty, W * .4, rh, z * .86, q.x ? '#fff' : k, { font: sm, al: 'right' }); c.globalAlpha = 1; const cx = x + rh * .5, cy = y + rh / 2, r = rh * .22; if (!q.x) box(cx - r, cy - r, r * 2, r * 2, r, hi); c.strokeStyle = q.x ? '#ffffff90' : lum(hi) > .4 ? k : '#fff'; c.lineWidth = rh * .06; c.lineCap = 'round'; c.beginPath(); if (q.x) { c.moveTo(cx - r * .5, cy - r * .5); c.lineTo(cx + r * .5, cy + r * .5); c.moveTo(cx + r * .5, cy - r * .5); c.lineTo(cx - r * .5, cy + r * .5); } else { c.moveTo(cx - r * .45, cy); c.lineTo(cx - r * .1, cy + r * .38); c.lineTo(cx + r * .5, cy - r * .35); } c.stroke(); });
-  },
-  async assistants(c, b, w, h, u, tall, o) {
-    const { box, sm, say } = kit(c, b), i = await load('va-photo', window.IMG?.['img/phone-call.jpg'] || 'img/phone-call.jpg'), s = Math.max(w / i.width, h * (tall ? .78 : 1.02) / i.height), W = w / s, H = h / s; box(0, 0, w, h, 0, '#35281F'); c.drawImage(i, (i.width - W) * (tall ? .56 : .3), 0, W, Math.min(H, i.height), 0, 0, w, Math.min(H, i.height) * s);
-    const n = tall ? 4 : 5, rh = u * (tall ? 84 : 58), cw = tall ? w - u * 60 : w * .5, x = tall ? u * 30 : w - cw - u * 30, y0 = h - n * (rh + u * 10) - u * 20; o.tasks.slice(0, n).forEach((t, q) => { const y = y0 + q * (rh + u * 10); box(x, y, cw, rh, u * 12, '#fff'); const z = u * (tall ? 35 : 23); say(t[0], x + u * 22, y + rh / 2 - z * .5, cw * .74, z * 1.2, z, '#111', { font: sm, wt: 600 }); say('Done', x + cw - u * 22, y + rh / 2 - z * .5, cw * .22, rh, z, '#0B7A45', { font: sm, wt: 700, al: 'right' }); });
   }
 };
-export const warm = () => load('va-photo', window.IMG?.['img/phone-call.jpg'] || 'img/phone-call.jpg').catch(() => { });
 export const paintScene = async (k, c, b, w, h, o) => { const tall = w / h < 1.1; await document.fonts.load(`${b.fw} 40px "${b.font}"`, b.name).catch(() => { }); await P[k](c, b, w, h, w / 1000 * (tall ? 1.0 : 1), tall, o); };

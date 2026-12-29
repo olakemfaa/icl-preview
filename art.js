@@ -1,5 +1,6 @@
 // Every picture for the made-up brands is drawn here. No stock photos.
 let uid = 0; const id = () => 'a' + (++uid);
+import { MORE } from './more.js';
 const r = (x, y, w, h, f, rx = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${rx}" ${e}/>`;
 const c = (x, y, q, f, e = '') => `<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" ${e}/>`;
 const p = (d, f, e = '') => `<path d="${d}" fill="${f}" ${e}/>`;
@@ -95,3 +96,4 @@ export const MARK = {
 };
 export const mark = (T, f, h, cls = '') => `<svg class="mk ${cls}" viewBox="0 0 100 100" aria-hidden="true">${MARK[T.id](f, h)}</svg>`;
 export { r, c, p, l, g, N, croissant, loaf, donut, cup, face };
+{ const H = { r, c, p, l, g, N, face, cup }; for (const k in MORE) { ART[k] = (P, q) => MORE[k].art(H, P, q); MARK[k] = (f, h) => MORE[k].mark(H, f, h); } }

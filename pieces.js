@@ -1,5 +1,5 @@
 // Turns a business name and a trade into finished pieces. Sizes are in cqw, so a piece works at any size.
-import { T } from './data.js'; import { IDEA } from './ideas.js'; import { art, mark, MARK, ART } from './art.js';
+import { T } from './data.js'; import { IDEA } from './ideas.js'; import { MORE } from './more.js'; import { art, mark, MARK, ART } from './art.js';
 export const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
 export const S = { name: '', trade: 'bakery', town: '', look: 0 };
 export const brand = (t = S.trade, n) => { const b = T[t] || T.bakery; return { ...b, name: (n ?? S.name) || b.def, own: !!(n ?? S.name) }; };
@@ -14,8 +14,10 @@ export const vars = b => `--bg:${b.P[0]};--a:${b.P[1]};--b:${b.P[2]};--c:${b.P[3
 export const logo = (b, col, hi, size) => `<span class="lg" style="color:${col};font-size:${size}cqw">${mark(b, col, hi)}<b>${esc(b.name)}</b></span>`;
 const dark = { daycare: ['#1B2250', '#F2452D'], cleaning: ['#06363A', '#9FE8CF'], bakery: ['#4A1230', '#FFB27A'], barber: ['#14110F', '#D7261E'], print: ['#121212', '#FF2E88'], home: ['#14191C', '#FF5A1F'], shop: ['#17131F', '#CDBBF4'], other: ['#0F4B3A', '#FF9EB5'] };
 const light = { daycare: ['#fff', '#FFC21A'], cleaning: ['#fff', '#0D9A83'], bakery: ['#FFD9D0', '#E8432F'], barber: ['#F3F0EA', '#D7261E'], print: ['#fff', '#FF2E88'], home: ['#fff', '#FF5A1F'], shop: ['#FBE3DC', '#D9512C'], other: ['#FFF1E4', '#0F4B3A'] };
+for (const k in MORE) { dark[k] = MORE[k].dark; light[k] = MORE[k].light; }
 export const ink = b => dark[b.id], pale = b => light[b.id];
 const pad = { daycare: '#FFFFFF', cleaning: '#F1FBF7', bakery: '#FFF7F3', barber: '#F3F0EA', print: '#FFFFFF', home: '#F4FAFC', shop: '#FFF8F5', other: '#FFF8F1' };
+for (const k in MORE) pad[k] = MORE[k].pad;
 export const paper = b => pad[b.id];
 
 export function site(b, look = 0, ph = false) {

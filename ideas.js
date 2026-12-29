@@ -4,6 +4,7 @@ export const LOOKS = [
   ['Shortcut', 'For people ready to act: booking starts on the first screen, so nobody hunts for a form.'],
   ['Answers', 'For people comparing you: it opens with the question they’re already asking.']
 ];
+import { MORE } from './more.js';
 // quick: headline, first choice, its options, second choice, its options, [font, weight, width]. ask: question and answer pairs. ag: ground, words, accent
 export const IDEA = {
   daycare: { quick: ['Come and see a normal Tuesday.', 'How old is your child?', ['Baby', 'Toddler', 'Pre-K'], 'Which morning?', ['Tuesday', 'Wednesday', 'Thursday'], ['Sora', 700, 1.12]], af: ['Gloock', 400, .98], ag: ['#FFC21A', '#1B2250', '#B4230F'],
@@ -23,3 +24,4 @@ export const IDEA = {
   other: { go: 'Call me', nx: ['We call when you said.', 'You tell us the job.', 'You get it in writing.'], quick: ['Tell us what you need.', 'What’s it about?', ['A new job', 'A quote', 'A question'], 'Best time to talk?', ['Morning', 'Midday', 'After 5'], ['Fredoka', 600, 1.02]], af: ['Gloock', 400, .98], ag: ['#0F4B3A', '#FFF1E4', '#FFB400'],
     ask: [['What will it cost?', 'You get the price in writing before anything starts. It only moves if you change the job.'], ['How soon can you start?', 'We’ll give you a real date on the first call, not “soon”.'], ['Have you done this before?', 'Ask us for the last three. You can call them yourself.']] }
 };
+for (const k in MORE) IDEA[k] = MORE[k].idea;
