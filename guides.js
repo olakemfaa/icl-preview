@@ -8,7 +8,7 @@ const flow = r => `<ol class="gw">${r.map(q => `<li style="--w:${q[2]}%"><b>${q[
 const eq = r => `<div class="ge">${r.map(q => q.length > 1 ? `<span><b>${q[0]}</b><small>${q[1]}</small></span>` : `<i>${q[0]}</i>`).join('')}</div>`;
 
 export const GUIDES = [
-  { id: 'form', tag: 'Websites', svc: 'websites', c: ['#0056EA', '#fff', '#D6E4FF', '#FFD60A', '#0A2C86'], time: '5 minutes', need: 'Your phone and your website', get: 'A score, and the first thing to fix',
+  { id: 'form', tag: 'Websites', svc: 'websites', c: ['#0056EA', '#fff', '#D6E4FF', '#A9CBFF', '#0A2C86'], time: '5 minutes', need: 'Your phone and your website', get: 'A score, and the first thing to fix',
     t: 'Test your contact form in five minutes', d: 'A broken form never complains. It just goes quiet, and you blame the slow season.',
     short: ['Fill it in on your phone with the Wi-Fi off.', 'Make one mistake on purpose.', 'Time how long it takes to reach a person.'],
     steps: [
@@ -22,7 +22,7 @@ export const GUIDES = [
     copy: ['What it says after Send', 'Thanks, [first name]. We’ve got your message about [what they asked for].\n\n[Your name] will call or text you by [a real time, such as noon tomorrow] from [your number].\n\nCan’t wait? Call us now: [your number].'],
     check: ['Opened it on a phone with Wi-Fi off', 'Counted the fields and cut what we don’t need', 'Phone field brings up a number pad', 'A mistake gets a clear message and keeps my typing', 'Test message arrived in the inbox, not spam', 'Reply goes to the customer', 'Thank-you message says who will call and when', 'Wrote down this month’s number'], cta: 'Want us to test yours? Send us your website and we’ll do it free.' },
 
-  { id: 'spend', tag: 'Meta ads', svc: 'ads', c: ['#FFD60A', '#0B0F1A', '#FFF1B0', '#FF7A45', '#152358'], time: '20 minutes a week', need: 'Your Meta Ads Manager and last month’s sales', get: 'Which ad to keep, fix or pause',
+  { id: 'spend', tag: 'Meta ads', svc: 'ads', c: ['#DCE8FF', '#0B0F1A', '#EEF4FF', '#A9CBFF', '#0A1D55'], time: '20 minutes a week', need: 'Your Meta Ads Manager and last month’s sales', get: 'Which ad to keep, fix or pause',
     t: 'Find the Facebook and Instagram ads that are wasting your money', d: 'Reach goes up, likes go up, the phone doesn’t ring. Here’s how to see which ad is to blame.',
     short: ['Count people who got in touch, not likes.', 'Know what one of them is worth to you.', 'Judge an ad after a fair run, then move the money.'],
     steps: [
@@ -36,7 +36,7 @@ export const GUIDES = [
     copy: ['The Monday note', 'Week of [date]\n\nSpent: $[amount]\nPeople who got in touch: [number]\nCost for each: $[spent ÷ people]\nTarget: $[your target]\n\nBest ad: [name], because [picture, offer or person].\nPaused: [name].\nTrying next: [one change].'],
     check: ['Campaign goal is Leads or Sales, not Traffic', 'I know my target cost per lead', 'No more than two ad sets on a small budget', 'Three pictures, same words', 'Nothing judged before three times the target', 'Opened the ad’s page on my own phone', 'Paused the worst one', 'Wrote the Monday note'], cta: 'Want a second pair of eyes? Tell us what you’re running.' },
 
-  { id: 'sign', tag: 'Graphic design', svc: 'design', c: ['#FF7A45', '#1C0B04', '#FFDCC8', '#FFF1E4', '#4A1230'], time: '15 minutes', need: 'A sign you already have, or a rough idea', get: 'Words and sizes that work at your speed',
+  { id: 'sign', tag: 'Graphic design', svc: 'design', c: ['#A9CBFF', '#0B0F1A', '#DCE8FF', '#EEF4FF', '#0A2C86'], time: '15 minutes', need: 'A sign you already have, or a rough idea', get: 'Words and sizes that work at your speed',
     t: 'Make a sign people can read from a moving car', d: 'Nobody parks to read your sign. You get about two seconds, and they’re also driving.',
     short: ['One job for each sign.', 'Six words or fewer.', 'Shrink it to a postage stamp. Still readable? Print it.'],
     steps: [
@@ -50,7 +50,7 @@ export const GUIDES = [
     copy: ['Asking to leave a sign', 'Hi [name], it’s [your name] from [your business]. The [yard, roof, paint] came out great.\n\nWould you mind if we left a small sign out front for two weeks? We’ll put it in and take it away, so there’s nothing for you to do.\n\nIf you’d rather not, that’s completely fine.'],
     check: ['It has one job', 'Six words or fewer', 'Reads in black and white', 'Bold, open letters', 'Passed the stamp test with someone else', 'Both sides printed', 'Owner said yes, town rules checked', 'Date in my calendar to collect it'], cta: 'Got a sign, a van or a logo that isn’t working? Send us a photo.' },
 
-  { id: 'posts', tag: 'Social media', svc: 'social', c: ['#0E2A66', '#fff', '#D3DFFF', '#FFB3C8', '#0E2A66'], time: 'One job, then 30 minutes', need: 'Your phone in your pocket', get: 'Two weeks of posts with dates on them',
+  { id: 'posts', tag: 'Social media', svc: 'social', c: ['#0A2C86', '#fff', '#D3DFFF', '#A9CBFF', '#0A2C86'], time: 'One job, then 30 minutes', need: 'Your phone in your pocket', get: 'Two weeks of posts with dates on them',
     t: 'Get two weeks of posts out of one job', d: 'You don’t have a content problem. You have a camera in your pocket and nobody reminding you to use it.',
     short: ['Take ten pictures while you work.', 'Turn them into six posts.', 'Watch saves and messages, not likes.'],
     steps: [
@@ -64,7 +64,7 @@ export const GUIDES = [
     copy: ['A caption to fill in', '[What’s in the picture, in one plain sentence.]\n[Why it matters to the person reading.]\n[One thing to do: send a photo, ask a question, book a day.]'],
     check: ['Took the “before”', 'Ten pictures from one job', 'Asked before posting anyone’s face or home', 'Six posts, six different kinds', 'First line isn’t hello', 'All six scheduled', 'Replies on, and someone’s name on them', 'Date set to check saves and messages'], cta: 'Want somebody else to do this every week? Send us your page.' },
 
-  { id: 'film', tag: 'Video editing', svc: 'video', c: ['#4A1230', '#fff', '#FFDCCB', '#FFB27A', '#4A1230'], time: 'Half an hour', need: 'A phone, a window and one friend', get: 'A script in your own words',
+  { id: 'film', tag: 'Video editing', svc: 'video', c: ['#0B0F1A', '#fff', '#DCE4F5', '#A9CBFF', '#101B3D'], time: 'Half an hour', need: 'A phone, a window and one friend', get: 'A script in your own words',
     t: 'Film a video people finish, with the phone you have', d: 'People forgive a plain picture. They don’t forgive bad sound, or a slow start.',
     short: ['Face a window and get close.', 'Start with your best line.', 'Cut every pause you can hear.'],
     steps: [
@@ -78,7 +78,7 @@ export const GUIDES = [
     copy: ['Three questions for your friend to ask', '1. What does everybody get wrong about [what you do]?\n2. What’s the thing you check that nobody else does?\n3. What should someone do before they call you?'],
     check: ['Lens wiped', 'Facing the window', 'Ten-second sound test played back', 'Phone upright, eyes a third down', 'A friend asking questions', 'Best line moved to the front', 'Ums out, one breath left in', 'Captions read and corrected'], cta: 'Got clips sitting on your phone? Send us one and we’ll tell you what we’d do with it.' },
 
-  { id: 'list', tag: 'Lead generation', svc: 'leads', c: ['#0F3B2E', '#fff', '#DDF3B6', '#C7F36B', '#0F3B2E'], time: 'An hour', need: 'Your list, and coffee', get: 'A short list worth calling',
+  { id: 'list', tag: 'Lead generation', svc: 'leads', c: ['#0056EA', '#fff', '#DCE8FF', '#BFD4FF', '#0A1D55'], time: 'An hour', need: 'Your list, and coffee', get: 'A short list worth calling',
     t: 'Cut your calling list before you dial', d: 'An hour spent crossing names off saves a day of talking to closed businesses.',
     short: ['Describe one good customer in one sentence.', 'Cross off anyone who doesn’t fit it.', 'Find a name and a reason before you pick up the phone.'],
     steps: [
